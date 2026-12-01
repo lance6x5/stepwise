@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 — 2026-11-30
+- Published online at https://lance6x5.github.io/stepwise/ (GitHub Pages), as well as running from this folder.
+- The source is kept on GitHub and synced automatically after every change.
+
 ## 0.1.0 — 2026-11-30
 - First version: step through sorting (bubble, insertion, selection, merge, quick sort with the Lomuto partition, heap), searching (linear and binary) and path finding on an editable grid (BFS, DFS, Dijkstra, A* with Manhattan distance).
 - Play, pause, step forward and back, scrub the timeline and change the speed. Each step comes with highlighted pseudocode, a plain-language explanation, and live counters.
