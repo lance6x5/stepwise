@@ -8,7 +8,7 @@
 // GitHub Pages' /stepwise/.
 
 // Matches the version in package.json (tests/unit/project.test.js checks).
-const VERSION = "0.1.1";
+const VERSION = "0.1.2";
 const CACHE = `stepwise-${VERSION}`;
 
 // PRECACHE-START (tests/unit/project.test.js checks this matches the files on disk)
