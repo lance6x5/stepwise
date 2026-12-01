@@ -1,0 +1,14 @@
+# Stepwise · © 2026 Silverlight DevTech. All rights reserved.
+# Build or share output (there is no build step; keep it out anyway)
+dist/
+
+# Local certificates and keys (never share)
+.cert/
+
+# Local Claude Code settings
+.claude/
+
+# Throwaway browser profiles from test runs
+.test-profile*/
+test-profile*/
+*.profile/

@@ -1,0 +1,248 @@
+<!doctype html>
+<!-- Stepwise · © 2026 Silverlight DevTech. All rights reserved. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0E6F68" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#12171D" media="(prefers-color-scheme: dark)">
+  <!-- Everything runs in this page: no third-party origins, no requests beyond the app's own files. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Stepwise teaches sorting, searching and path finding by stepping through each algorithm visually.">
+  <meta name="author" content="Silverlight DevTech">
+  <meta name="copyright" content="© 2026 Silverlight DevTech. All rights reserved.">
+  <title>Stepwise: learn algorithms step by step</title>
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="stylesheet" href="src/ui/styles.css">
+  <script type="module" src="src/app/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#stage-card">Skip to the visualization</a>
+
+<!-- Shown only if src/app/main.js never runs, e.g. when index.html is opened
+     straight from the folder (file://), where browsers block module scripts. -->
+<div class="boot-error" id="boot-error">
+  <p><strong>Stepwise didn't load.</strong> Open it through its local server rather than from the folder:
+    double-click <code>start.cmd</code> (Windows) or <code>start.command</code> (Mac), or run
+    <code>node scripts/serve.mjs</code> and open <code>http://localhost:5189/</code>.</p>
+</div>
+
+<header class="top">
+  <a class="brand" href="#sort" aria-label="Stepwise home">
+    <img src="icons/icon.svg" alt="" width="40" height="40">
+    <span class="brand-text"><span class="brand-name">Stepwise</span>
+      <span class="brand-tag">See algorithms think, one step at a time</span></span>
+  </a>
+  <nav aria-label="Topics">
+    <ul class="tabs">
+      <li><a href="#sort" data-view="sort">Sorting</a></li>
+      <li><a href="#search" data-view="search">Searching</a></li>
+      <li><a href="#path" data-view="path">Path finding</a></li>
+      <li><a href="#race" data-view="race">Race</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main" class="layout">
+  <section class="card stage-card" id="stage-card" aria-labelledby="stage-title" tabindex="-1">
+    <div class="stage-head">
+      <h1 id="stage-title">Bubble sort</h1>
+      <p id="stage-summary" class="summary"></p>
+    </div>
+
+    <form class="setup" id="setup" novalidate>
+      <div class="field" data-views="sort">
+        <label for="sort-algo">Algorithm</label>
+        <select id="sort-algo">
+          <option value="bubble">Bubble sort</option>
+          <option value="insertion">Insertion sort</option>
+          <option value="selection">Selection sort</option>
+          <option value="merge">Merge sort</option>
+          <option value="quick">Quick sort (Lomuto)</option>
+          <option value="heap">Heap sort</option>
+        </select>
+      </div>
+      <div class="field" data-views="race">
+        <label for="race-a">Left</label>
+        <select id="race-a"></select>
+      </div>
+      <div class="field" data-views="race">
+        <label for="race-b">Right</label>
+        <select id="race-b"></select>
+      </div>
+      <div class="field" data-views="search">
+        <label for="search-algo">Algorithm</label>
+        <select id="search-algo">
+          <option value="linear">Linear search</option>
+          <option value="binary">Binary search</option>
+        </select>
+      </div>
+      <div class="field" data-views="path">
+        <label for="path-algo">Algorithm</label>
+        <select id="path-algo">
+          <option value="bfs">Breadth-first search (BFS)</option>
+          <option value="dfs">Depth-first search (DFS)</option>
+          <option value="dijkstra">Dijkstra's algorithm</option>
+          <option value="astar">A* search (Manhattan)</option>
+        </select>
+      </div>
+
+      <div class="field" data-views="sort search race">
+        <label for="input-kind">Input</label>
+        <select id="input-kind"></select>
+      </div>
+      <div class="field field-size" data-views="sort search race">
+        <label for="size">Size <output id="size-out" for="size">24</output></label>
+        <input type="range" id="size" min="5" max="80" step="1" value="24">
+      </div>
+      <div class="field" data-views="sort search race">
+        <span class="label-like" aria-hidden="true">&nbsp;</span>
+        <button type="button" id="new-input" class="btn">New input</button>
+      </div>
+      <div class="field field-wide" data-views="sort search race" id="custom-field" hidden>
+        <label for="custom">Your numbers (0 to 999, separated by commas or spaces)</label>
+        <div class="inline">
+          <input type="text" id="custom" inputmode="numeric" autocomplete="off" spellcheck="false" aria-describedby="custom-msg" placeholder="e.g. 42, 7, 19, 3, 88">
+          <button type="button" id="custom-apply" class="btn">Use these</button>
+        </div>
+        <p id="custom-msg" class="hint" aria-live="polite"></p>
+      </div>
+
+      <div class="field" data-views="search">
+        <label for="target">Look for</label>
+        <input type="number" id="target" min="0" max="999" step="1" inputmode="numeric">
+      </div>
+      <div class="field" data-views="search">
+        <span class="label-like" aria-hidden="true">&nbsp;</span>
+        <div class="inline">
+          <button type="button" id="target-present" class="btn">A value in the list</button>
+          <button type="button" id="target-missing" class="btn">A missing value</button>
+        </div>
+      </div>
+      <p class="hint field-wide" data-views="search">The list is sorted before searching, since binary search depends on order.</p>
+
+      <fieldset class="field field-wide tools" data-views="path">
+        <legend>Edit the grid: click or drag to</legend>
+        <div class="segmented">
+          <label><input type="radio" name="tool" value="wall" checked><span>Draw walls</span></label>
+          <label><input type="radio" name="tool" value="heavy"><span>Heavy cells (cost 5)</span></label>
+          <label><input type="radio" name="tool" value="erase"><span>Erase</span></label>
+          <label><input type="radio" name="tool" value="start"><span>Move start</span></label>
+          <label><input type="radio" name="tool" value="end"><span>Move end</span></label>
+        </div>
+      </fieldset>
+      <div class="field field-wide" data-views="path">
+        <div class="inline wrap">
+          <button type="button" id="grid-maze" class="btn">Maze (recursive division)</button>
+          <button type="button" id="grid-random" class="btn">Random walls</button>
+          <button type="button" id="grid-heavy" class="btn">Scatter heavy cells</button>
+          <button type="button" id="grid-clear" class="btn">Clear grid</button>
+        </div>
+      </div>
+    </form>
+
+    <div class="stage" id="stage">
+      <div id="bars-wrap" class="bars-wrap">
+        <svg id="bars" class="bars" role="img" aria-labelledby="stage-title" aria-describedby="state-text"></svg>
+      </div>
+      <div id="grid-wrap" class="grid-wrap" hidden>
+        <canvas id="grid" class="grid" tabindex="0" role="application"
+          aria-label="Editable grid. Arrow keys move the cursor; Space or Enter uses the selected tool; S places the start and E the end."
+          aria-describedby="state-text"></canvas>
+        <p id="grid-cursor" class="visually-hidden" aria-live="polite"></p>
+      </div>
+      <div id="race-wrap" class="race-wrap" hidden>
+        <section class="race-side" aria-labelledby="race-a-title">
+          <h2 id="race-a-title" class="race-title">Left</h2>
+          <svg id="race-a-bars" class="bars race-bars" role="img" aria-labelledby="race-a-title" aria-describedby="state-text"></svg>
+          <p class="race-badge" id="race-a-badge"></p>
+          <dl class="stats" id="race-a-stats"></dl>
+        </section>
+        <section class="race-side" aria-labelledby="race-b-title">
+          <h2 id="race-b-title" class="race-title">Right</h2>
+          <svg id="race-b-bars" class="bars race-bars" role="img" aria-labelledby="race-b-title" aria-describedby="state-text"></svg>
+          <p class="race-badge" id="race-b-badge"></p>
+          <dl class="stats" id="race-b-stats"></dl>
+        </section>
+      </div>
+      <p id="state-text" class="visually-hidden"></p>
+    </div>
+
+    <ul class="legend" id="legend" aria-label="Legend"></ul>
+    <dl class="stats" id="stats"></dl>
+
+    <div class="player" role="group" aria-label="Playback">
+      <div class="buttons">
+        <button type="button" class="icon-btn" id="btn-start" aria-label="Back to the start" title="Back to the start (Home)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-back" aria-label="Step back" title="Step back (←)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM14 5v14L4 12z"/></svg>
+        </button>
+        <button type="button" class="icon-btn primary" id="btn-play" aria-label="Play" title="Play or pause (Space)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="i-play"><path d="M7 4v16l13-8z"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="i-pause"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-fwd" aria-label="Step forward" title="Step forward (→)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM10 5v14l10-7z"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-end" aria-label="Jump to the end" title="Jump to the end (End)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      <div class="scrub">
+        <label for="scrub">Step <output id="pos-out" for="scrub">0 of 0</output></label>
+        <input type="range" id="scrub" min="0" max="0" step="1" value="0">
+      </div>
+      <div class="speed">
+        <label for="speed">Speed <output id="speed-out" for="speed"></output></label>
+        <input type="range" id="speed" min="1" max="10" step="1" value="5">
+      </div>
+    </div>
+  </section>
+
+  <aside class="side" aria-label="Explanation">
+    <section class="card" aria-labelledby="h-now">
+      <h2 id="h-now">What's happening</h2>
+      <p id="explain" class="explain"></p>
+      <div id="race-explain" class="race-explain" hidden>
+        <p><strong id="race-a-name">Left</strong>: <span id="race-a-text"></span></p>
+        <p><strong id="race-b-name">Right</strong>: <span id="race-b-text"></span></p>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="h-code" id="code-card">
+      <h2 id="h-code">Pseudocode</h2>
+      <ol class="code" id="code" start="1"></ol>
+    </section>
+    <section class="card" aria-labelledby="h-cx">
+      <h2 id="h-cx">Complexity</h2>
+      <table class="cx" id="cx"></table>
+      <p class="hint" id="cx-note"></p>
+      <h3>When to use it</h3>
+      <div id="when"></div>
+    </section>
+  </aside>
+
+  <!-- Spoken updates: when paused, stepping or scrubbing, never on every frame. -->
+  <div id="sr" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></div>
+</main>
+
+<footer class="foot">
+  <details class="keys">
+    <summary>Keyboard shortcuts</summary>
+    <dl>
+      <dt><kbd>Space</kbd></dt><dd>Play or pause</dd>
+      <dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Step back or forward</dd>
+      <dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>Jump to the start or the end</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Slower or faster</dd>
+      <dt>On the grid</dt><dd>Arrow keys move the cursor, <kbd>Space</kbd> or <kbd>Enter</kbd> uses the tool, <kbd>S</kbd> and <kbd>E</kbd> place the start and end</dd>
+    </dl>
+  </details>
+  <p>Stepwise runs entirely in your browser and works offline. © 2026 Silverlight DevTech. All rights reserved.</p>
+</footer>
+</body>
+</html>

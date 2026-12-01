@@ -1,0 +1,16 @@
+{
+  "name": "stepwise",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Learn algorithms by stepping through them visually. No dependencies: this file only sets the module type and scripts.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "author": "Silverlight DevTech",
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:browser": "node scripts/test-browser.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "icons": "node scripts/make-icons.mjs"
+  }
+}
